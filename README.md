@@ -1,31 +1,95 @@
 # Chess-Bot
-Chess-Bot project 
-run the following commands for establishing dependencies:
-   python3 -m venv .venv
-   source .venv/bin/activate
-   python -m pip install -e ".[dev]"
-Check dependencies:
-    python -m pip list
-Current dependencies:
-    chess     1.11.2
-    chess-bot 0.0.1   /home/avin_prakash/projects/Chess-Bot
-    iniconfig 2.3.1
-    numpy     2.5.4
-    packaging 26.3
-    pip       26.2.2
-    pluggy    1.7.0
-    Pygments  2.21.0
-    pytest    9.1.1
-    ruff      0.17.2
-Evaluation is from white's prespective
 
-FastApi:
-    uv run uvicorn chessbot.api:app -- reload
-    "Open in seperate terminal for local host"
-    
+A chess engine project with a FastAPI backend and a React frontend. The backend provides board, legal-move, position-evaluation, game-status, and best-move APIs.
+
+## Requirements
+
+- Python 3.10 or later
+- Node.js (LTS recommended), which includes npm
+
+Check that Python and Node.js/npm are installed:
+
+```bash
+python --version
+node --version
+npm --version
+```
+
+If `node` or `npm` is not recognized, install the LTS version of Node.js from [nodejs.org](https://nodejs.org/), then reopen your terminal and check the versions again.
+
+## Getting started
+
+Run the backend and frontend in separate terminals. Start the backend first so the frontend can connect to the API.
+
+### 1. Set up and run the backend
+
+From the repository root, create a Python virtual environment and install the project with its development dependencies:
+
+```bash
+python -m venv .venv
+```
+
+Activate the environment:
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# Windows Command Prompt
+.venv\Scripts\activate.bat
+```
+
+Install the dependencies and start the API:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m uvicorn chessbot.api:app --reload
+```
+
+The API runs at <http://127.0.0.1:8000>. Interactive API documentation is available at <http://127.0.0.1:8000/docs>.
+
+### 2. Set up and run the frontend
+
+Open a **second terminal** in the repository root. Install the frontend dependencies and start the Vite development server:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite in your terminal (typically <http://localhost:5173>).
+
+If npm is not installed, install Node.js LTS first, then return to this section and run the commands above.
+
+## Useful commands
+
+Run these from the `frontend/` directory:
+
+```bash
+npm run dev       # Start the development server
+npm run build     # Build the frontend for production
+npm run preview   # Preview the production build
+npm run lint      # Run ESLint
+```
+
+Run the backend tests from the repository root with the virtual environment activated:
+
+```bash
+python -m pytest
+```
+
+## Engine notes
+
+- The position evaluation is from White’s perspective.
+- The API supports Alpha-Beta search and Monte Carlo Tree Search (MCTS) for best-move requests.
+
 ## Simulation results
 
-All result files are stored in `tests/simulations/`.
+Simulation result files are stored in `tests/simulations/`.
 
 | CSV file | Matchup and settings | Recorded results |
 |---|---|---|
@@ -38,3 +102,4 @@ All result files are stored in `tests/simulations/`.
 | [mcts_vs_random_1000iter_1sec.csv](tests/simulations/mcts_vs_random_1000iter_1sec.csv) | MCTS vs random | 1 MCTS win and 1 draw by threefold repetition |
 | [stockfish_vs_mcts_1000iter_1sec.csv](tests/simulations/stockfish_vs_mcts_1000iter_1sec.csv) | Stockfish vs MCTS | Stockfish won both games |
 | [mcts_vs_alpha_beta_depth5_1000iter_1sec.csv](tests/simulations/mcts_vs_alpha_beta_depth5_1000iter_1sec.csv) | MCTS vs alpha–beta at depth 5 | Alpha–beta won both games |
+````
